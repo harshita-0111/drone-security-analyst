@@ -1,0 +1,87 @@
+{
+  "site_name": "Demo warehouse property",
+  "dock": {
+    "lat": 22.253,
+    "lon": 84.86
+  },
+  "zones": {
+    "main_gate": {
+      "name": "main gate",
+      "lat": 22.2531,
+      "lon": 84.8596,
+      "sensitivity": 10
+    },
+    "driveway": {
+      "name": "driveway",
+      "lat": 22.25325,
+      "lon": 84.85975,
+      "sensitivity": 5
+    },
+    "parking": {
+      "name": "parking lot",
+      "lat": 22.2534,
+      "lon": 84.8599,
+      "sensitivity": 5
+    },
+    "garage": {
+      "name": "garage",
+      "lat": 22.25355,
+      "lon": 84.8601,
+      "sensitivity": 10
+    },
+    "warehouse": {
+      "name": "warehouse",
+      "lat": 22.2537,
+      "lon": 84.8604,
+      "sensitivity": 30
+    },
+    "backyard": {
+      "name": "backyard",
+      "lat": 22.2539,
+      "lon": 84.8602,
+      "sensitivity": 15
+    },
+    "perimeter_fence": {
+      "name": "perimeter fence",
+      "lat": 22.254,
+      "lon": 84.8599,
+      "sensitivity": 25
+    }
+  },
+  "known_vehicles": [
+    {
+      "color": "white",
+      "make_model": "Maruti Swift",
+      "owner": "resident"
+    }
+  ],
+  "business_hours": [
+    "07:00",
+    "20:00"
+  ],
+  "night": [
+    "22:00",
+    "05:00"
+  ],
+  "expected": [
+    {
+      "cls": "vehicle",
+      "color": "yellow",
+      "make_model": "Tata Ace",
+      "window": [
+        "13:00",
+        "15:00"
+      ],
+      "note": "daily supplier delivery"
+    },
+    {
+      "cls": "person",
+      "clothing": "orange uniform",
+      "window": [
+        "13:00",
+        "15:00"
+      ],
+      "note": "delivery staff"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "windows": {
+    "night": [
+      "22:00",
+      "05:00"
+    ]
+  },
+  "rules": [
+    {
+      "id": "R1_night_loitering",
+      "type": "dwell",
+      "cls": "person",
+      "window": "night",
+      "min_dwell_s": 120,
+      "severity": "HIGH",
+      "message": "{label} loitering at {zone} since {since} ({dwell_min} min)",
+      "recommendation": "Hold drone on target, turn on spotlight, notify on-site guard."
+    },
+    {
+      "id": "R2_perimeter_breach",
+      "type": "action_in_zone",
+      "cls": "person",
+      "actions": [
+        "climbing"
+      ],
+      "zones": [
+        "perimeter_fence"
+      ],
+      "severity": "CRITICAL",
+      "message": "Perimeter breach: {label} climbing {zone} at {ts}",
+      "recommendation": "Dispatch guard to {zone} now, alert police, keep drone tracking the intruder."
+    },
+    {
+      "id": "R3_restricted_zone_night",
+      "type": "zone_presence",
+      "cls": "person",
+      "zones": [
+        "warehouse"
+      ],
+      "window": "night",
+      "severity": "HIGH",
+      "message": "{label} at restricted {zone} after hours, {ts}",
+      "recommendation": "Check warehouse door sensors and send guard to {zone}."
+    },
+    {
+      "id": "R4_after_hours_vehicle",
+      "type": "vehicle_entry",
+      "cls": "vehicle",
+      "window": "night",
+      "severity": "MEDIUM",
+      "severity_unknown": "HIGH",
+      "message": "{label} entered via {zone} after hours, {ts} (owner: {owner})",
+      "recommendation": "Verify vehicle with resident or security desk, capture plate from a lower altitude."
+    },
+    {
+      "id": "R5_repeat_visitor",
+      "type": "repeat_visit",
+      "cls": "vehicle",
+      "min_visits": 2,
+      "ignore_known": true,
+      "severity": "MEDIUM",
+      "message": "{label} visited {visits} times today ({visit_times})",
+      "recommendation": "Add to watchlist; confirm whether this is an expected visitor."
+    },
+    {
+      "id": "R6_flagged_reappearance",
+      "type": "flagged_reappearance",
+      "severity": "HIGH",
+      "message": "Previously flagged {label} is back at {zone}, {ts} (seen at {visit_times})",
+      "recommendation": "Escalate: link both incidents in the report and notify the property owner."
+    },
+    {
+      "id": "S1_low_battery",
+      "type": "telemetry",
+      "category": "safety",
+      "field": "battery_pct",
+      "op": "<",
+      "value": 20,
+      "severity": "HIGH",
+      "cooldown_s": 900,
+      "message": "Drone battery at {value}% over {zone}, {ts}",
+      "recommendation": "Return to dock now; hand tracking to fixed cameras or a second drone."
+    },
+    {
+      "id": "E1_emergency_vehicles",
+      "type": "caption_keyword",
+      "category": "safety",
+      "keywords": [
+        "police",
+        "ambulance",
+        "fire truck",
+        "emergency vehicle",
+        "flashing lights"
+      ],
+      "severity": "HIGH",
+      "cooldown_s": 900,
+      "message": "Emergency vehicles on site at {zone}, {ts}",
+      "recommendation": "Keep the area clear, notify the property manager and log the incident."
+    }
+  ]
+}

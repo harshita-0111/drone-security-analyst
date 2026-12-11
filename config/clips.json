@@ -1,0 +1,29 @@
+{
+  "clips": [
+    {
+      "name": "pharmacy",
+      "video": "data/clips_hd/Pharmacy.mp4",
+      "start_ts": "19:40:00",
+      "time_scale": 5,
+      "zone": "parking",
+      "emit_every": 1.0,
+      "note": "Retail lot at dusk; time-lapsed 5x so a 32 s clip covers ~2.5 min",
+      "min_track_obs": 8,
+      "move_thresh": 1.0,
+      "motion_window": 3.0
+    },
+    {
+      "name": "emergency",
+      "video": "data/clips_hd/parking_emergency.mp4",
+      "start_ts": "18:20:00",
+      "time_scale": 10,
+      "zone": "parking",
+      "emit_every": 1.0,
+      "vlm_every": 4,
+      "keyframe_captions": {
+        "3": "police suvs with flashing lights near dumpsters"
+      },
+      "note": "Apartment lot with police vehicles; keyframe text comes from Gemini if GEMINI_API_KEY is set, else add it manually in keyframe_captions as {\"4\": \"police suvs with flashing lights\"} and label it as manual in the report"
+    }
+  ]
+}
